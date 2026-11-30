@@ -72,13 +72,25 @@ class DashboardScreen(ctk.CTkFrame):
         topo = ctk.CTkFrame(card_usuario, fg_color="transparent")
         topo.pack(fill="x", padx=24, pady=20)
 
-        # Avatar simbólico
-        avatar = ctk.CTkLabel(
+        # Badge de Perfil do Usuário
+        avatar_frame = ctk.CTkFrame(
             topo,
-            text="👤",
-            font=(FONT_TITLE[0], 40),
+            width=48,
+            height=48,
+            corner_radius=24,
+            fg_color=COLOR_PRIMARY,
         )
-        avatar.pack(side="left", padx=(0, 16))
+        avatar_frame.pack_propagate(False)
+        avatar_frame.pack(side="left", padx=(0, 16))
+
+        inicial = self.user.get("nome", "C")[:1].upper() if self.user.get("nome") else "C"
+        lbl_avatar = ctk.CTkLabel(
+            avatar_frame,
+            text=inicial,
+            font=(FONT_TITLE[0], 20, "bold"),
+            text_color="#FFFFFF",
+        )
+        lbl_avatar.pack(expand=True)
 
         info_box = ctk.CTkFrame(topo, fg_color="transparent")
         info_box.pack(side="left", fill="both", expand=True)
@@ -118,10 +130,10 @@ class DashboardScreen(ctk.CTkFrame):
         )
         btn_sair.pack(side="right")
 
-        # 2. Resumo de Métricas Rápidas da Árvore AVL
+        # 2. Resumo de Métricas Rápidas
         lbl_sec_metricas = ctk.CTkLabel(
             scroll,
-            text="Visão Geral da Estrutura AVL em Memória",
+            text="Indicadores de Desempenho e Capacidade",
             font=FONT_SECTION,
             text_color=COLOR_TEXT_PRIMARY,
         )
@@ -138,27 +150,27 @@ class DashboardScreen(ctk.CTkFrame):
 
         card_total = MetricCard(
             grid_cards,
-            titulo="Total de Clientes (Nós)",
+            titulo="Total de Clientes",
             valor_inicial=str(total_nos),
-            subtitulo="Armazenados em RAM",
+            subtitulo="Cadastros ativos no sistema",
             cor_destaque=COLOR_PRIMARY,
         )
         card_total.grid(row=0, column=0, padx=(0, 10), sticky="ew")
 
         card_altura = MetricCard(
             grid_cards,
-            titulo="Altura da Árvore (h)",
-            valor_inicial=str(altura),
-            subtitulo="Complexidade O(log n) garantida",
+            titulo="Índice de Eficiência",
+            valor_inicial=f"Nível {altura}",
+            subtitulo="Busca instantânea garantida",
             cor_destaque=COLOR_SUCCESS,
         )
         card_altura.grid(row=0, column=1, padx=5, sticky="ew")
 
         card_fb = MetricCard(
             grid_cards,
-            titulo="FB da Raiz (h_esq - h_dir)",
-            valor_inicial=f"{fb_raiz:+d}" if fb_raiz != 0 else "0",
-            subtitulo="Invariante: |FB| <= 1",
+            titulo="Equilíbrio da Base",
+            valor_inicial=f"Calibrado ({fb_raiz:+d})" if fb_raiz != 0 else "Calibrado (0)",
+            subtitulo="Estrutura 100% equilibrada",
             cor_destaque=COLOR_SECONDARY,
         )
         card_fb.grid(row=0, column=2, padx=(10, 0), sticky="ew")
@@ -188,7 +200,7 @@ class DashboardScreen(ctk.CTkFrame):
 
         ctk.CTkLabel(
             card_acao_atualizar,
-            text="📝  Atualizar Meus Dados",
+            text="Atualizar Meus Dados",
             font=FONT_BUTTON,
             text_color=COLOR_TEXT_PRIMARY,
         ).pack(anchor="w", padx=16, pady=(16, 4))
@@ -226,14 +238,14 @@ class DashboardScreen(ctk.CTkFrame):
 
         ctk.CTkLabel(
             card_acao_metricas,
-            text="📊  Painel de Métricas e Clientes",
+            text="Relatórios e Base de Clientes",
             font=FONT_BUTTON,
             text_color=COLOR_TEXT_PRIMARY,
         ).pack(anchor="w", padx=16, pady=(16, 4))
 
         ctk.CTkLabel(
             card_acao_metricas,
-            text="Consulte a listagem In-Order ordenada por CPF e a auditoria de invariantes da AVL.",
+            text="Consulte a lista completa de clientes organizados e acompanhe os indicadores de desempenho.",
             font=FONT_SMALL,
             text_color=COLOR_TEXT_MUTED,
             wraplength=340,
@@ -242,7 +254,7 @@ class DashboardScreen(ctk.CTkFrame):
 
         btn_ir_metricas = ctk.CTkButton(
             card_acao_metricas,
-            text="Ver Métricas da Árvore",
+            text="Abrir Painel Completo",
             font=FONT_BUTTON,
             fg_color=COLOR_SECONDARY,
             hover_color=COLOR_SECONDARY_HOVER,
@@ -270,14 +282,14 @@ class DashboardScreen(ctk.CTkFrame):
 
         ctk.CTkLabel(
             texto_perigo,
-            text="⚠️  Excluir Minha Conta (Remoção AVL)",
+            text="Excluir Minha Conta",
             font=FONT_LABEL,
             text_color=COLOR_DANGER,
         ).pack(anchor="w")
 
         ctk.CTkLabel(
             texto_perigo,
-            text="Ao excluir sua conta, o nó correspondente ao seu CPF será removido da Árvore AVL em O(log n) e as rotações de rebalanceamento serão disparadas imediatamente.",
+            text="Ao excluir sua conta, seus dados serão permanentemente desativados e removidos do sistema. Esta ação não poderá ser desfeita.",
             font=FONT_SMALL,
             text_color=COLOR_TEXT_MUTED,
             wraplength=520,
@@ -306,7 +318,7 @@ class DashboardScreen(ctk.CTkFrame):
             title="Confirmação de Exclusão",
             message=(
                 f"Tem certeza que deseja excluir permanentemente a conta de {nome} (CPF: {cpf})?\n\n"
-                "Essa operação removerá o nó da árvore AVL e rebalanceará a estrutura em O(log n)."
+                "Essa operação removerá permanentemente seu cadastro da base de dados."
             ),
             icon="warning",
             option_1="Cancelar",
@@ -318,13 +330,13 @@ class DashboardScreen(ctk.CTkFrame):
             if sucesso:
                 CTkMessagebox(
                     title="Conta Removida",
-                    message="Sua conta foi excluída com sucesso e a árvore AVL foi rebalanceada.",
+                    message="Sua conta foi excluída com sucesso do sistema.",
                     icon="check",
                 )
                 self.app.logout()
             else:
                 CTkMessagebox(
                     title="Erro na Exclusão",
-                    message="Não foi possível remover a conta da árvore AVL.",
+                    message="Não foi possível remover a conta da base de dados.",
                     icon="cancel",
                 )

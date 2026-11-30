@@ -47,7 +47,7 @@ class LoginScreen(ctk.CTkFrame):
         self._construir_card_login()
 
     def _construir_painel_lateral(self) -> None:
-        """Painel visual esquerdo com destaque para os diferenciais da Árvore AVL."""
+        """Painel visual esquerdo com destaque para os diferenciais do sistema."""
         painel_esquerdo = ctk.CTkFrame(
             self,
             fg_color=COLOR_SURFACE_DARK,
@@ -61,19 +61,19 @@ class LoginScreen(ctk.CTkFrame):
         conteudo = ctk.CTkFrame(painel_esquerdo, fg_color="transparent")
         conteudo.place(relx=0.5, rely=0.5, anchor="center")
 
-        # Ícone / Emblema
+        # Emblema da Marca
         lbl_emblema = ctk.CTkLabel(
             conteudo,
-            text="⚡ AVL",
-            font=(FONT_TITLE[0], 36, "bold"),
+            text="AUTHSTORE",
+            font=(FONT_TITLE[0], 28, "bold"),
             text_color=COLOR_PRIMARY,
         )
-        lbl_emblema.pack(pady=(0, 10))
+        lbl_emblema.pack(pady=(0, 6))
 
         # Título do Projeto
         lbl_titulo = ctk.CTkLabel(
             conteudo,
-            text="AVL-AuthStore",
+            text="Gestão & Autenticação",
             font=FONT_TITLE,
             text_color=COLOR_TEXT_PRIMARY,
         )
@@ -82,7 +82,7 @@ class LoginScreen(ctk.CTkFrame):
         # Subtítulo Descritivo
         lbl_sub = ctk.CTkLabel(
             conteudo,
-            text="Dicionário Chave-Valor em Memória\ncom Árvore Binária Auto-Balanceada",
+            text="Sistema corporativo de autenticação\ne consulta instantânea de cadastros",
             font=FONT_SUBTITLE,
             text_color=COLOR_TEXT_SECONDARY,
             justify="center",
@@ -91,17 +91,17 @@ class LoginScreen(ctk.CTkFrame):
 
         # Cards Informativos de Recursos
         recursos = [
-            ("O(log n) Garantido", "Busca, inserção e remoção no pior caso"),
-            ("Rebalanceamento Ativo", "Rotações LL, RR, LR e RL em tempo real"),
-            ("Segurança Criptográfica", "PBKDF2-HMAC-SHA256 com Salt dinâmico"),
-            ("Alta Concorrência", "Thread-Safe com sincronização reentrante"),
+            ("Alta Performance", "Consultas e validações instantâneas"),
+            ("Base de Dados Otimizada", "Organização e equilíbrio automático em tempo real"),
+            ("Segurança de Alto Padrão", "Criptografia avançada de credenciais com salt"),
+            ("Estabilidade Garantida", "Suporte a múltiplos acessos simultâneos sem lentidão"),
         ]
 
         for titulo, desc in recursos:
             card = ctk.CTkFrame(conteudo, fg_color=COLOR_BG_DARK, corner_radius=10, border_width=1, border_color=COLOR_BORDER)
             card.pack(fill="x", padx=10, pady=5)
 
-            lbl_t = ctk.CTkLabel(card, text=f"✓  {titulo}", font=FONT_LABEL, text_color=COLOR_PRIMARY, anchor="w")
+            lbl_t = ctk.CTkLabel(card, text=f"[OK]  {titulo}", font=FONT_LABEL, text_color=COLOR_PRIMARY, anchor="w")
             lbl_t.pack(anchor="w", padx=12, pady=(8, 2))
 
             lbl_d = ctk.CTkLabel(card, text=desc, font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, anchor="w")

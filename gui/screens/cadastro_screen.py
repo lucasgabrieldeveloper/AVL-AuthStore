@@ -61,7 +61,7 @@ class CadastroScreen(ctk.CTkFrame):
 
         lbl_sub = ctk.CTkLabel(
             scroll,
-            text="Os dados serão indexados em uma Árvore AVL balanceada",
+            text="Cadastre-se para ter acesso rápido e seguro aos serviços da plataforma",
             font=FONT_SUBTITLE,
             text_color=COLOR_TEXT_SECONDARY,
         )
@@ -71,7 +71,7 @@ class CadastroScreen(ctk.CTkFrame):
         ctk.CTkFrame(scroll, height=1, fg_color=COLOR_BORDER).pack(fill="x", padx=30, pady=(0, 16))
 
         # Campo: CPF
-        ctk.CTkLabel(scroll, text="CPF (Chave Primária Única) *", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=30, pady=(0, 4))
+        ctk.CTkLabel(scroll, text="CPF (Documento de Identificação) *", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=30, pady=(0, 4))
         self.entry_cpf = CPFEntry(
             scroll,
             placeholder_text="000.000.000-00",
@@ -218,7 +218,7 @@ class CadastroScreen(ctk.CTkFrame):
             # Feedback visual de sucesso
             msg = CTkMessagebox(
                 title="Cadastro Realizado!",
-                message=f"Cliente '{nome}' cadastrado com sucesso na Árvore AVL!\n\nDeseja ir para a tela de Login?",
+                message=f"Cliente '{nome}' cadastrado com sucesso no sistema!\n\nDeseja ir para a tela de Login?",
                 icon="check",
                 option_1="Ir para Login",
                 option_2="Cadastrar Outro",

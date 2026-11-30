@@ -71,7 +71,7 @@ class AtualizarScreen(ctk.CTkFrame):
 
         lbl_sub = ctk.CTkLabel(
             scroll,
-            text="Altere seus dados. O CPF é a chave da árvore e não pode ser alterado.",
+            text="Altere seus dados cadastrais. Por questões de segurança, o CPF não pode ser alterado.",
             font=FONT_SUBTITLE,
             text_color=COLOR_TEXT_SECONDARY,
         )
@@ -83,7 +83,7 @@ class AtualizarScreen(ctk.CTkFrame):
         # Campo: CPF (Read-only / Desabilitado)
         ctk.CTkLabel(
             scroll,
-            text="CPF (Chave Primária Imutável)",
+            text="CPF (Documento Não Editável)",
             font=FONT_LABEL,
             text_color=COLOR_TEXT_SECONDARY,
         ).pack(anchor="w", padx=30, pady=(0, 4))
@@ -273,7 +273,7 @@ class AtualizarScreen(ctk.CTkFrame):
 
             CTkMessagebox(
                 title="Sucesso!",
-                message="Dados cadastrais atualizados com êxito na Árvore AVL!",
+                message="Dados cadastrais atualizados com êxito no sistema!",
                 icon="check",
             )
             # Retorna ao Dashboard

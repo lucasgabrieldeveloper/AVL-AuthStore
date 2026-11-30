@@ -25,7 +25,7 @@ class AppWindow(ctk.CTk):
         super().__init__()
 
         # 1. Configurações da Janela
-        self.title("AVL-AuthStore | Sistema de Autenticação em Memória O(log n)")
+        self.title("AuthStore | Gestão e Autenticação Rápida de Clientes")
         self.geometry("980x640")
         self.minsize(880, 560)
         self.configure(fg_color=COLOR_BG_DARK)

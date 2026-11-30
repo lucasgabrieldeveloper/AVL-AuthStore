@@ -85,7 +85,7 @@ class TreeCanvas(ctk.CTkFrame):
             self.canvas.create_text(
                 self.canvas.winfo_width() / 2 or 300,
                 self.canvas.winfo_height() / 2 or 150,
-                text="A Árvore AVL está vazia no momento.\nCadastre clientes ou gere dados para visualizar.",
+                text="Nenhum cliente cadastrado no momento.\nCadastre clientes ou utilize dados de demonstração para visualizar o mapa.",
                 fill=COLOR_TEXT_MUTED,
                 font=(FONT_BODY[0], 13),
                 justify="center",
@@ -193,8 +193,8 @@ class TreeCanvas(ctk.CTkFrame):
                 font=(FONT_LABEL[0], 9, "bold"),
             )
 
-            # Rótulo inferior com Altura e FB
-            texto_info = f"h={no.altura}|FB={fb:+d}"
+            # Rótulo inferior com Nível e Equilíbrio
+            texto_info = f"Nív.{no.altura} | Eq.{fb:+d}"
             self.canvas.create_text(
                 x, y + raio + 11,
                 text=texto_info,

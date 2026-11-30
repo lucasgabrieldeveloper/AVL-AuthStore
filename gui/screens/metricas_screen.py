@@ -71,7 +71,7 @@ class MetricasScreen(ctk.CTkFrame):
 
         lbl_titulo = ctk.CTkLabel(
             titulo_box,
-            text="Métricas, Visualização 2D & Telemetria",
+            text="Painel de Desempenho e Clientes",
             font=FONT_TITLE,
             text_color=COLOR_TEXT_PRIMARY,
         )
@@ -79,7 +79,7 @@ class MetricasScreen(ctk.CTkFrame):
 
         lbl_sub = ctk.CTkLabel(
             titulo_box,
-            text="Exploração algorítmica profunda da Árvore AVL balanceada",
+            text="Acompanhe a organização dos clientes, métricas de saúde e a velocidade da base de dados",
             font=FONT_SUBTITLE,
             text_color=COLOR_TEXT_SECONDARY,
         )
@@ -87,7 +87,7 @@ class MetricasScreen(ctk.CTkFrame):
 
         btn_voltar = ctk.CTkButton(
             topo,
-            text="← Voltar ao Menu",
+            text="Voltar ao Menu",
             font=FONT_BUTTON,
             fg_color=COLOR_SURFACE_DARK,
             hover_color=COLOR_SURFACE_LIGHT,
@@ -112,10 +112,10 @@ class MetricasScreen(ctk.CTkFrame):
         )
         self.tabview.pack(fill="both", expand=True, padx=30, pady=(0, 20))
 
-        self.tab_listagem = self.tabview.add("📊 Listagem & Métricas")
-        self.tab_canvas = self.tabview.add("🌲 Visualizador Gráfico 2D")
-        self.tab_avancados = self.tabview.add("🔍 Algoritmos Avançados")
-        self.tab_benchmark = self.tabview.add("⚡ Telemetria & Benchmark")
+        self.tab_listagem = self.tabview.add("Clientes e Indicadores")
+        self.tab_canvas = self.tabview.add("Mapa Visual dos Clientes")
+        self.tab_avancados = self.tabview.add("Consultas Avançadas")
+        self.tab_benchmark = self.tabview.add("Comparativo de Velocidade")
 
         # Constrói cada aba
         self._construir_aba_listagem()
@@ -136,26 +136,26 @@ class MetricasScreen(ctk.CTkFrame):
         grid_metricas.grid_columnconfigure((0, 1, 2, 3), weight=1)
 
         self.card_total = MetricCard(
-            grid_metricas, titulo="Total de Nós (n)", valor_inicial="0",
-            subtitulo="Clientes na árvore AVL", cor_destaque=COLOR_PRIMARY
+            grid_metricas, titulo="Total de Registros", valor_inicial="0",
+            subtitulo="Clientes ativos no sistema", cor_destaque=COLOR_PRIMARY
         )
         self.card_total.grid(row=0, column=0, padx=(0, 6), sticky="ew")
 
         self.card_altura = MetricCard(
-            grid_metricas, titulo="Altura Atual (h)", valor_inicial="0",
-            subtitulo="Limite: O(log n)", cor_destaque=COLOR_SUCCESS
+            grid_metricas, titulo="Camadas de Busca", valor_inicial="0",
+            subtitulo="Níveis de profundidade", cor_destaque=COLOR_SUCCESS
         )
         self.card_altura.grid(row=0, column=1, padx=4, sticky="ew")
 
         self.card_fb_raiz = MetricCard(
-            grid_metricas, titulo="FB da Raiz", valor_inicial="0",
-            subtitulo="h_esq - h_dir", cor_destaque=COLOR_SECONDARY
+            grid_metricas, titulo="Simetria da Base", valor_inicial="0",
+            subtitulo="Diferença entre lados", cor_destaque=COLOR_SECONDARY
         )
         self.card_fb_raiz.grid(row=0, column=2, padx=4, sticky="ew")
 
         self.card_invariante = MetricCard(
-            grid_metricas, titulo="Invariante AVL", valor_inicial="VÁLIDA ✓",
-            subtitulo="|FB| <= 1 em todos os nós", cor_destaque=COLOR_SUCCESS
+            grid_metricas, titulo="Saúde do Sistema", valor_inicial="EXCELENTE",
+            subtitulo="Estrutura 100% calibrada", cor_destaque=COLOR_SUCCESS
         )
         self.card_invariante.grid(row=0, column=3, padx=(6, 0), sticky="ew")
 
@@ -165,13 +165,13 @@ class MetricasScreen(ctk.CTkFrame):
 
         lbl_lista = ctk.CTkLabel(
             barra_busca,
-            text="Clientes Cadastrados (Travessia In-Order / Ordem Crescente)",
+            text="Clientes Cadastrados (Ordem Crescente de Documento)",
             font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY
         )
         lbl_lista.pack(side="left")
 
         self.entry_busca = ctk.CTkEntry(
-            barra_busca, placeholder_text="🔍 Filtrar por nome ou CPF...",
+            barra_busca, placeholder_text="Filtrar por nome ou CPF...",
             width=280, height=34, corner_radius=8, font=FONT_BODY
         )
         self.entry_busca.pack(side="right")
@@ -182,7 +182,7 @@ class MetricasScreen(ctk.CTkFrame):
         cabecalho.pack(fill="x", padx=10, pady=(0, 4))
         cabecalho.pack_propagate(False)
 
-        ctk.CTkLabel(cabecalho, text="CPF (CHAVE)", font=FONT_LABEL, text_color=COLOR_TEXT_SECONDARY, width=170, anchor="w").pack(side="left", padx=(16, 10))
+        ctk.CTkLabel(cabecalho, text="CPF (DOCUMENTO)", font=FONT_LABEL, text_color=COLOR_TEXT_SECONDARY, width=170, anchor="w").pack(side="left", padx=(16, 10))
         ctk.CTkLabel(cabecalho, text="NOME COMPLETO", font=FONT_LABEL, text_color=COLOR_TEXT_SECONDARY, width=220, anchor="w").pack(side="left", padx=10)
         ctk.CTkLabel(cabecalho, text="E-MAIL", font=FONT_LABEL, text_color=COLOR_TEXT_SECONDARY, width=240, anchor="w").pack(side="left", padx=10)
         ctk.CTkLabel(cabecalho, text="DATA CADASTRO (UTC)", font=FONT_LABEL, text_color=COLOR_TEXT_SECONDARY, anchor="w").pack(side="left", padx=10, fill="x", expand=True)
@@ -213,7 +213,7 @@ class MetricasScreen(ctk.CTkFrame):
         lbl_modo.pack(side="left", padx=(14, 8), pady=8)
 
         btn_ver_arvore_real = ctk.CTkButton(
-            controles, text="Árvore Atual da Aplicação", font=FONT_SMALL, fg_color=COLOR_PRIMARY,
+            controles, text="Base Real da Aplicação", font=FONT_SMALL, fg_color=COLOR_PRIMARY,
             hover_color=COLOR_PRIMARY_HOVER, width=180, height=30, corner_radius=6,
             command=self._exibir_arvore_real_canvas
         )
@@ -221,8 +221,8 @@ class MetricasScreen(ctk.CTkFrame):
 
         # Botão para atualizar desenho
         btn_atualizar = ctk.CTkButton(
-            controles, text="🔄 Redesenhar", font=FONT_SMALL, fg_color=COLOR_SURFACE_LIGHT,
-            hover_color=COLOR_BORDER, width=100, height=30, corner_radius=6,
+            controles, text="Redesenhar Mapa", font=FONT_SMALL, fg_color=COLOR_SURFACE_LIGHT,
+            hover_color=COLOR_BORDER, width=120, height=30, corner_radius=6,
             command=lambda: self.tree_canvas.redesenhar()
         )
         btn_atualizar.pack(side="right", padx=10)
@@ -236,39 +236,39 @@ class MetricasScreen(ctk.CTkFrame):
         painel_lateral.grid(row=0, column=1, padx=(6, 10), pady=10, sticky="nsew")
 
         # Card 1: Detalhes do Nó Inspecionado
-        ctk.CTkLabel(painel_lateral, text="🔍 Nó Inspecionado", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=10, pady=(10, 4))
-        ctk.CTkLabel(painel_lateral, text="Clique em qualquer círculo no Canvas para inspecionar métricas.", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, wraplength=220, justify="left").pack(anchor="w", padx=10, pady=(0, 10))
+        ctk.CTkLabel(painel_lateral, text="Cliente Inspecionado", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=10, pady=(10, 4))
+        ctk.CTkLabel(painel_lateral, text="Clique em qualquer círculo no mapa para ver os detalhes.", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, wraplength=220, justify="left").pack(anchor="w", padx=10, pady=(0, 10))
 
         self.card_inspecao = ctk.CTkFrame(painel_lateral, fg_color=COLOR_SURFACE_DARK, corner_radius=8, border_width=1, border_color=COLOR_BORDER)
         self.card_inspecao.pack(fill="x", padx=10, pady=(0, 16))
 
-        self.lbl_insp_cpf = ctk.CTkLabel(self.card_inspecao, text="CPF: Selecione um nó", font=FONT_LABEL, text_color=COLOR_PRIMARY, anchor="w")
+        self.lbl_insp_cpf = ctk.CTkLabel(self.card_inspecao, text="CPF: Selecione um registro", font=FONT_LABEL, text_color=COLOR_PRIMARY, anchor="w")
         self.lbl_insp_cpf.pack(anchor="w", padx=12, pady=(10, 2))
 
         self.lbl_insp_nome = ctk.CTkLabel(self.card_inspecao, text="Nome: -", font=FONT_SMALL, text_color=COLOR_TEXT_PRIMARY, anchor="w")
         self.lbl_insp_nome.pack(anchor="w", padx=12, pady=2)
 
-        self.lbl_insp_h_fb = ctk.CTkLabel(self.card_inspecao, text="Altura: -  |  FB: -", font=FONT_SMALL, text_color=COLOR_TEXT_SECONDARY, anchor="w")
+        self.lbl_insp_h_fb = ctk.CTkLabel(self.card_inspecao, text="Nível: -  |  Equilíbrio: -", font=FONT_SMALL, text_color=COLOR_TEXT_SECONDARY, anchor="w")
         self.lbl_insp_h_fb.pack(anchor="w", padx=12, pady=2)
 
-        self.lbl_insp_tamanho = ctk.CTkLabel(self.card_inspecao, text="Subárvore (Nós): -", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, anchor="w")
+        self.lbl_insp_tamanho = ctk.CTkLabel(self.card_inspecao, text="Ramificação: -", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, anchor="w")
         self.lbl_insp_tamanho.pack(anchor="w", padx=12, pady=2)
 
-        self.lbl_insp_rank = ctk.CTkLabel(self.card_inspecao, text="Posição Ordinal (Rank): -", font=FONT_SMALL, text_color=COLOR_SUCCESS, anchor="w")
+        self.lbl_insp_rank = ctk.CTkLabel(self.card_inspecao, text="Posição na Fila: -", font=FONT_SMALL, text_color=COLOR_SUCCESS, anchor="w")
         self.lbl_insp_rank.pack(anchor="w", padx=12, pady=(2, 10))
 
         # Divisor
         ctk.CTkFrame(painel_lateral, height=1, fg_color=COLOR_BORDER).pack(fill="x", padx=10, pady=(0, 14))
 
         # Card 2: Simulador Didático de Rotações
-        ctk.CTkLabel(painel_lateral, text="🎓 Simulador de Rotações", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=10, pady=(0, 4))
-        ctk.CTkLabel(painel_lateral, text="Observe as 4 rotações canônicas de rebalanceamento:", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, wraplength=220, justify="left").pack(anchor="w", padx=10, pady=(0, 10))
+        ctk.CTkLabel(painel_lateral, text="Demonstração de Auto-Organização", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=10, pady=(0, 4))
+        ctk.CTkLabel(painel_lateral, text="Veja como o sistema se reorganiza sozinho ao receber dados:", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, wraplength=220, justify="left").pack(anchor="w", padx=10, pady=(0, 10))
 
         simulacoes = [
-            ("Simular Caso LL (Simples Dir.)", "LL"),
-            ("Simular Caso RR (Simples Esq.)", "RR"),
-            ("Simular Caso LR (Dupla Dir.)", "LR"),
-            ("Simular Caso RL (Dupla Esq.)", "RL"),
+            ("Simular Ajuste à Direita (Caso LL)", "LL"),
+            ("Simular Ajuste à Esquerda (Caso RR)", "RR"),
+            ("Simular Ajuste Duplo à Direita (Caso LR)", "LR"),
+            ("Simular Ajuste Duplo à Esquerda (Caso RL)", "RL"),
         ]
         for texto, tipo in simulacoes:
             btn = ctk.CTkButton(
@@ -293,9 +293,9 @@ class MetricasScreen(ctk.CTkFrame):
 
         self.lbl_insp_cpf.configure(text=f"CPF: {formatar_cpf(cpf)}")
         self.lbl_insp_nome.configure(text=f"Nome: {no.payload.nome}")
-        self.lbl_insp_h_fb.configure(text=f"Altura: {no.altura}  |  FB: {fb:+d}")
-        self.lbl_insp_tamanho.configure(text=f"Subárvore: {no.tamanho} nó(s)")
-        self.lbl_insp_rank.configure(text=f"Posição Ordinal (Rank): {rank}º de {self.app.servico.obter_total_clientes()}")
+        self.lbl_insp_h_fb.configure(text=f"Nível: {no.altura}  |  Equilíbrio: {fb:+d}")
+        self.lbl_insp_tamanho.configure(text=f"Ramificação: {no.tamanho} cliente(s)")
+        self.lbl_insp_rank.configure(text=f"Posição na Fila: {rank}º lugar de {self.app.servico.obter_total_clientes()} cadastros")
 
     def _exibir_arvore_real_canvas(self) -> None:
         self.lbl_explicacao_rotacao.configure(text="")
@@ -309,28 +309,28 @@ class MetricasScreen(ctk.CTkFrame):
             arv.inserir("30", ClientePayload("Raiz 30", "r@teste.io", "h"))
             arv.inserir("20", ClientePayload("Filho 20", "f@teste.io", "h"))
             arv.inserir("10", ClientePayload("Novo 10", "n@teste.io", "h"))
-            explicacao = "Caso LL: O nó 30 estava pesado à esquerda (FB=+2). Foi executada uma Rotação Simples à Direita. O nó 20 virou a nova raiz e o 30 desceu para a direita."
+            explicacao = "Ajuste à Direita: Ao receber novos cadastros em sequência decrescente, o sistema redistribui o cliente intermediário para o topo, mantendo a busca instantânea."
 
         elif tipo == "RR":
             arv.inserir("10", ClientePayload("Raiz 10", "r@teste.io", "h"))
             arv.inserir("20", ClientePayload("Filho 20", "f@teste.io", "h"))
             arv.inserir("30", ClientePayload("Novo 30", "n@teste.io", "h"))
-            explicacao = "Caso RR: O nó 10 estava pesado à direita (FB=-2). Foi executada uma Rotação Simples à Esquerda. O nó 20 virou a nova raiz e o 10 desceu para a esquerda."
+            explicacao = "Ajuste à Esquerda: Ao receber novos cadastros em sequência crescente, o sistema eleva o cliente central para equilibrar ambos os lados da base."
 
         elif tipo == "LR":
             arv.inserir("30", ClientePayload("Raiz 30", "r@teste.io", "h"))
             arv.inserir("10", ClientePayload("Filho 10", "f@teste.io", "h"))
             arv.inserir("20", ClientePayload("Joelho 20", "j@teste.io", "h"))
-            explicacao = "Caso LR: Formato em ziguezague (FB=+2 e filho com FB=-1). Rotação simples à esquerda no filho 10, seguida de rotação simples à direita na raiz 30. O nó 20 virou a nova raiz."
+            explicacao = "Ajuste Duplo à Direita: Ao detectar uma sequência em ziguezague, o sistema alinha os registros e equilibra a estrutura perfeitamente."
 
         else: # RL
             arv.inserir("10", ClientePayload("Raiz 10", "r@teste.io", "h"))
             arv.inserir("30", ClientePayload("Filho 30", "f@teste.io", "h"))
             arv.inserir("20", ClientePayload("Joelho 20", "j@teste.io", "h"))
-            explicacao = "Caso RL: Formato em ziguezague (FB=-2 e filho com FB=+1). Rotação simples à direita no filho 30, seguida de rotação simples à esquerda na raiz 10. O nó 20 virou a nova raiz."
+            explicacao = "Ajuste Duplo à Esquerda: Identifica uma curvatura nos cadastros e realiza uma dupla compensação para restabelecer o equilíbrio ideal."
 
         self.tree_canvas.set_arvore(arv.raiz)
-        self.lbl_explicacao_rotacao.configure(text=f"✓ {explicacao}")
+        self.lbl_explicacao_rotacao.configure(text=f"[OK] {explicacao}")
 
     # =========================================================================
     # ABA 3: Algoritmos Avançados (Range Query, Order-Statistics e Navegação)
@@ -345,8 +345,8 @@ class MetricasScreen(ctk.CTkFrame):
         card_range = ctk.CTkFrame(scroll_avancados, fg_color=COLOR_BG_DARK, corner_radius=10, border_width=1, border_color=COLOR_BORDER)
         card_range.pack(fill="x", pady=(0, 14))
 
-        ctk.CTkLabel(card_range, text="🎯 Busca por Faixa de CPF (Range Query em O(log n + k))", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(14, 4))
-        ctk.CTkLabel(card_range, text="Busca otimizada na árvore que poda ramos fora do intervalo [CPF Início, CPF Fim].", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
+        ctk.CTkLabel(card_range, text="Busca por Faixa de CPF", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(14, 4))
+        ctk.CTkLabel(card_range, text="Localize rapidamente todos os clientes dentro de um intervalo específico de documentos.", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
 
         linha_range = ctk.CTkFrame(card_range, fg_color="transparent")
         linha_range.pack(fill="x", padx=16, pady=(0, 12))
@@ -373,8 +373,8 @@ class MetricasScreen(ctk.CTkFrame):
         card_os = ctk.CTkFrame(scroll_avancados, fg_color=COLOR_BG_DARK, corner_radius=10, border_width=1, border_color=COLOR_BORDER)
         card_os.pack(fill="x", pady=(0, 14))
 
-        ctk.CTkLabel(card_os, text="🏆 Order-Statistic Tree (Posição / Rank e K-ésimo Elemento em O(log n))", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(14, 4))
-        ctk.CTkLabel(card_os, text="Utiliza o tamanho das subárvores armazenado em cada nó para responder queries ordinais.", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
+        ctk.CTkLabel(card_os, text="Localização por Ordem de Cadastro", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(14, 4))
+        ctk.CTkLabel(card_os, text="Identifique a posição exata de um cliente ou consulte quem ocupa determinada posição na base.", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
 
         grid_os = ctk.CTkFrame(card_os, fg_color="transparent")
         grid_os.pack(fill="x", padx=16, pady=(0, 14))
@@ -384,11 +384,11 @@ class MetricasScreen(ctk.CTkFrame):
         bloco_rank = ctk.CTkFrame(grid_os, fg_color=COLOR_SURFACE_DARK, corner_radius=8, border_width=1, border_color=COLOR_BORDER)
         bloco_rank.grid(row=0, column=0, padx=(0, 8), sticky="nsew")
 
-        ctk.CTkLabel(bloco_rank, text="Consultar Posição (Rank)", font=FONT_LABEL, text_color=COLOR_PRIMARY).pack(anchor="w", padx=12, pady=(10, 4))
+        ctk.CTkLabel(bloco_rank, text="Descobrir Posição do Cliente", font=FONT_LABEL, text_color=COLOR_PRIMARY).pack(anchor="w", padx=12, pady=(10, 4))
         self.entry_rank_cpf = CPFEntry(bloco_rank, placeholder_text="Digite o CPF", height=34)
         self.entry_rank_cpf.pack(fill="x", padx=12, pady=(0, 8))
 
-        btn_calcular_rank = ctk.CTkButton(bloco_rank, text="Calcular Posição Ordinal", font=FONT_SMALL, fg_color=COLOR_PRIMARY, height=32, corner_radius=6, command=self._executar_consulta_rank)
+        btn_calcular_rank = ctk.CTkButton(bloco_rank, text="Calcular Posição", font=FONT_SMALL, fg_color=COLOR_PRIMARY, height=32, corner_radius=6, command=self._executar_consulta_rank)
         btn_calcular_rank.pack(fill="x", padx=12, pady=(0, 8))
 
         self.lbl_saida_rank = ctk.CTkLabel(bloco_rank, text="Posição: -", font=FONT_SMALL, text_color=COLOR_TEXT_SECONDARY)
@@ -398,11 +398,11 @@ class MetricasScreen(ctk.CTkFrame):
         bloco_select = ctk.CTkFrame(grid_os, fg_color=COLOR_SURFACE_DARK, corner_radius=8, border_width=1, border_color=COLOR_BORDER)
         bloco_select.grid(row=0, column=1, padx=(8, 0), sticky="nsew")
 
-        ctk.CTkLabel(bloco_select, text="Localizar K-ésimo Cliente", font=FONT_LABEL, text_color=COLOR_SECONDARY).pack(anchor="w", padx=12, pady=(10, 4))
+        ctk.CTkLabel(bloco_select, text="Localizar Cliente por Posição", font=FONT_LABEL, text_color=COLOR_SECONDARY).pack(anchor="w", padx=12, pady=(10, 4))
         self.entry_k_esimo = ctk.CTkEntry(bloco_select, placeholder_text="Ex: 1 (Menor) ou 5", height=34)
         self.entry_k_esimo.pack(fill="x", padx=12, pady=(0, 8))
 
-        btn_calcular_k = ctk.CTkButton(bloco_select, text="Buscar K-ésimo", font=FONT_SMALL, fg_color=COLOR_SECONDARY, height=32, corner_radius=6, command=self._executar_consulta_k_esimo)
+        btn_calcular_k = ctk.CTkButton(bloco_select, text="Buscar por Posição", font=FONT_SMALL, fg_color=COLOR_SECONDARY, height=32, corner_radius=6, command=self._executar_consulta_k_esimo)
         btn_calcular_k.pack(fill="x", padx=12, pady=(0, 8))
 
         self.lbl_saida_k = ctk.CTkLabel(bloco_select, text="Cliente: -", font=FONT_SMALL, text_color=COLOR_TEXT_SECONDARY)
@@ -412,8 +412,8 @@ class MetricasScreen(ctk.CTkFrame):
         card_vizinhos = ctk.CTkFrame(scroll_avancados, fg_color=COLOR_BG_DARK, corner_radius=10, border_width=1, border_color=COLOR_BORDER)
         card_vizinhos.pack(fill="x", pady=(0, 14))
 
-        ctk.CTkLabel(card_vizinhos, text="🧭 Navegação Imediata (Antecessor e Sucessor em O(log n))", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(14, 4))
-        ctk.CTkLabel(card_vizinhos, text="Permite avançar para o próximo registro ou retroceder para o anterior sem escanear a tabela.", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
+        ctk.CTkLabel(card_vizinhos, text="Navegação Direta entre Clientes", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(14, 4))
+        ctk.CTkLabel(card_vizinhos, text="Navegue para o cliente imediatamente anterior ou posterior na ordem de cadastros.", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED).pack(anchor="w", padx=16, pady=(0, 10))
 
         linha_viz = ctk.CTkFrame(card_vizinhos, fg_color="transparent")
         linha_viz.pack(fill="x", padx=16, pady=(0, 12))
@@ -422,13 +422,13 @@ class MetricasScreen(ctk.CTkFrame):
         self.entry_vizinho_cpf.pack(side="left", padx=(0, 12))
 
         btn_ver_vizinhos = ctk.CTkButton(
-            linha_viz, text="Localizar Vizinhos In-Order", font=FONT_BUTTON, fg_color=COLOR_PRIMARY,
+            linha_viz, text="Localizar Clientes Vizinhos", font=FONT_BUTTON, fg_color=COLOR_PRIMARY,
             hover_color=COLOR_PRIMARY_HOVER, width=200, height=36, corner_radius=6,
             command=self._executar_consulta_vizinhos
         )
         btn_ver_vizinhos.pack(side="left")
 
-        self.lbl_saida_vizinhos = ctk.CTkLabel(card_vizinhos, text="Antecessor: -   |   Sucessor: -", font=FONT_SMALL, text_color=COLOR_TEXT_SECONDARY)
+        self.lbl_saida_vizinhos = ctk.CTkLabel(card_vizinhos, text="Cliente Anterior: -   |   Próximo Cliente: -", font=FONT_SMALL, text_color=COLOR_TEXT_SECONDARY)
         self.lbl_saida_vizinhos.pack(anchor="w", padx=16, pady=(0, 14))
 
     def _executar_busca_faixa(self) -> None:
@@ -444,7 +444,7 @@ class MetricasScreen(ctk.CTkFrame):
         if qtd == 0:
             self.lbl_resultado_faixa.configure(text=f"Nenhum cliente encontrado na faixa entre {formatar_cpf(ini)} e {formatar_cpf(fim)}.")
         else:
-            linhas_texto = [f"✓ Encontrados {qtd} cliente(s) no intervalo:"]
+            linhas_texto = [f"[Resultado] Encontrados {qtd} cliente(s) no intervalo:"]
             for r in registros[:8]:
                 linhas_texto.append(f"  • {r['cpf_formatado']} - {r['nome']} ({r['email']})")
             if qtd > 8:
@@ -458,9 +458,9 @@ class MetricasScreen(ctk.CTkFrame):
         rank = self.app.servico.obter_rank_cliente(cpf)
         total = self.app.servico.obter_total_clientes()
         if rank is None:
-            self.lbl_saida_rank.configure(text="CPF não localizado na árvore.")
+            self.lbl_saida_rank.configure(text="CPF não localizado na base.")
         else:
-            self.lbl_saida_rank.configure(text=f"✓ Posição: {rank}º lugar de {total} clientes cadastrados.")
+            self.lbl_saida_rank.configure(text=f"[Resultado] Posição: {rank}º lugar de {total} clientes cadastrados.")
 
     def _executar_consulta_k_esimo(self) -> None:
         k_str = self.entry_k_esimo.get().strip()
@@ -469,9 +469,9 @@ class MetricasScreen(ctk.CTkFrame):
         k = int(k_str)
         cliente = self.app.servico.obter_k_esimo_cliente(k)
         if cliente is None:
-            self.lbl_saida_k.configure(text=f"Índice {k} fora dos limites da árvore.")
+            self.lbl_saida_k.configure(text=f"Posição {k} fora dos limites da base.")
         else:
-            self.lbl_saida_k.configure(text=f"✓ {k}º Cliente: {cliente['cpf_formatado']} ({cliente['nome']})")
+            self.lbl_saida_k.configure(text=f"[Resultado] {k}º Cliente: {cliente['cpf_formatado']} ({cliente['nome']})")
 
     def _executar_consulta_vizinhos(self) -> None:
         cpf = self.entry_vizinho_cpf.get_raw()
@@ -480,11 +480,11 @@ class MetricasScreen(ctk.CTkFrame):
         ant = self.app.servico.obter_antecessor(cpf)
         suc = self.app.servico.obter_sucessor(cpf)
 
-        txt_ant = f"{ant['cpf_formatado']} ({ant['nome']})" if ant else "(Início da Árvore)"
-        txt_suc = f"{suc['cpf_formatado']} ({suc['nome']})" if suc else "(Fim da Árvore)"
+        txt_ant = f"{ant['cpf_formatado']} ({ant['nome']})" if ant else "(Início da Base)"
+        txt_suc = f"{suc['cpf_formatado']} ({suc['nome']})" if suc else "(Fim da Base)"
 
         self.lbl_saida_vizinhos.configure(
-            text=f"← Antecessor: {txt_ant}\n→ Sucessor:   {txt_suc}"
+            text=f"Cliente Anterior: {txt_ant}\nPróximo Cliente:  {txt_suc}"
         )
 
     # =========================================================================
@@ -497,17 +497,17 @@ class MetricasScreen(ctk.CTkFrame):
         topo_bench = ctk.CTkFrame(aba, fg_color=COLOR_BG_DARK, corner_radius=10, border_width=1, border_color=COLOR_BORDER)
         topo_bench.pack(fill="x", padx=10, pady=(10, 12))
 
-        ctk.CTkLabel(topo_bench, text="⚡ Microbenchmark Empírico em Tempo Real", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(12, 4))
+        ctk.CTkLabel(topo_bench, text="Comparativo de Velocidade em Tempo Real", font=FONT_SECTION, text_color=COLOR_TEXT_PRIMARY).pack(anchor="w", padx=16, pady=(12, 4))
         ctk.CTkLabel(
             topo_bench,
-            text="Comprova na prática a superioridade assintótica da Árvore AVL balanceada O(log n) sobre a Busca Linear em Lista O(n).",
+            text="Demonstração prática da rapidez do nosso sistema inteligente em comparação com uma busca comum registro por registro.",
             font=FONT_SMALL, text_color=COLOR_TEXT_MUTED
         ).pack(anchor="w", padx=16, pady=(0, 12))
 
         linha_controles = ctk.CTkFrame(topo_bench, fg_color="transparent")
         linha_controles.pack(fill="x", padx=16, pady=(0, 16))
 
-        ctk.CTkLabel(linha_controles, text="Volume de Nós (n):", font=FONT_LABEL).pack(side="left", padx=(0, 10))
+        ctk.CTkLabel(linha_controles, text="Volume de Teste (Cadastros):", font=FONT_LABEL).pack(side="left", padx=(0, 10))
 
         self.seg_tamanho = ctk.CTkSegmentedButton(
             linha_controles,
@@ -520,7 +520,7 @@ class MetricasScreen(ctk.CTkFrame):
 
         self.btn_rodar_benchmark = ctk.CTkButton(
             linha_controles,
-            text="▶ Executar Benchmark Comparativo",
+            text="Iniciar Teste de Velocidade",
             font=FONT_BUTTON,
             fg_color=COLOR_SUCCESS,
             hover_color=COLOR_SUCCESS_HOVER,
@@ -538,28 +538,28 @@ class MetricasScreen(ctk.CTkFrame):
         self.card_bench_avl = ctk.CTkFrame(self.painel_resultados, fg_color=COLOR_BG_DARK, corner_radius=10, border_width=1, border_color=COLOR_SUCCESS)
         self.card_bench_avl.grid(row=0, column=0, padx=(0, 6), pady=6, sticky="nsew")
 
-        ctk.CTkLabel(self.card_bench_avl, text="🌲 Árvore AVL Balanceada [O(log n)]", font=FONT_SECTION, text_color=COLOR_SUCCESS).pack(anchor="w", padx=16, pady=(16, 6))
-        self.lbl_avl_comp = ctk.CTkLabel(self.card_bench_avl, text="Comparações Médias: -", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY, anchor="w")
+        ctk.CTkLabel(self.card_bench_avl, text="Nosso Sistema Otimizado (Busca Direta)", font=FONT_SECTION, text_color=COLOR_SUCCESS).pack(anchor="w", padx=16, pady=(16, 6))
+        self.lbl_avl_comp = ctk.CTkLabel(self.card_bench_avl, text="Verificações Médias: -", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY, anchor="w")
         self.lbl_avl_comp.pack(anchor="w", padx=16, pady=4)
 
         self.lbl_avl_tempo = ctk.CTkLabel(self.card_bench_avl, text="Tempo Médio por Busca: -", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY, anchor="w")
         self.lbl_avl_tempo.pack(anchor="w", padx=16, pady=4)
 
-        self.lbl_avl_altura = ctk.CTkLabel(self.card_bench_avl, text="Altura Efetiva: -  |  Máximo Teórico: -", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, anchor="w")
+        self.lbl_avl_altura = ctk.CTkLabel(self.card_bench_avl, text="Camadas Percorridas: -  |  Níveis Previstos: -", font=FONT_SMALL, text_color=COLOR_TEXT_MUTED, anchor="w")
         self.lbl_avl_altura.pack(anchor="w", padx=16, pady=(4, 16))
 
         # Card Lista Linear O(n)
         self.card_bench_linear = ctk.CTkFrame(self.painel_resultados, fg_color=COLOR_BG_DARK, corner_radius=10, border_width=1, border_color=COLOR_DANGER)
         self.card_bench_linear.grid(row=0, column=1, padx=(6, 0), pady=6, sticky="nsew")
 
-        ctk.CTkLabel(self.card_bench_linear, text="📋 Busca Linear em Lista [O(n)]", font=FONT_SECTION, text_color=COLOR_DANGER).pack(anchor="w", padx=16, pady=(16, 6))
-        self.lbl_linear_comp = ctk.CTkLabel(self.card_bench_linear, text="Comparações Médias: -", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY, anchor="w")
+        ctk.CTkLabel(self.card_bench_linear, text="Método Convencional (Busca Registro por Registro)", font=FONT_SECTION, text_color=COLOR_DANGER).pack(anchor="w", padx=16, pady=(16, 6))
+        self.lbl_linear_comp = ctk.CTkLabel(self.card_bench_linear, text="Verificações Médias: -", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY, anchor="w")
         self.lbl_linear_comp.pack(anchor="w", padx=16, pady=4)
 
         self.lbl_linear_tempo = ctk.CTkLabel(self.card_bench_linear, text="Tempo Médio por Busca: -", font=FONT_LABEL, text_color=COLOR_TEXT_PRIMARY, anchor="w")
         self.lbl_linear_tempo.pack(anchor="w", padx=16, pady=4)
 
-        self.lbl_speedup = ctk.CTkLabel(self.card_bench_linear, text="Fator de Aceleração (Speedup): -", font=FONT_LABEL, text_color=COLOR_WARNING, anchor="w")
+        self.lbl_speedup = ctk.CTkLabel(self.card_bench_linear, text="Eficiência Comprovada: -", font=FONT_LABEL, text_color=COLOR_WARNING, anchor="w")
         self.lbl_speedup.pack(anchor="w", padx=16, pady=(4, 16))
 
         # Barra Resumo Inferior
@@ -568,7 +568,7 @@ class MetricasScreen(ctk.CTkFrame):
 
         self.lbl_conclusao_bench = ctk.CTkLabel(
             self.card_resumo_bench,
-            text="Selecione a quantidade de nós e clique em 'Executar Benchmark' para iniciar a medição.",
+            text="Selecione a quantidade de cadastros e clique em 'Iniciar Teste de Velocidade' para conferir o resultado.",
             font=FONT_LABEL,
             text_color=COLOR_TEXT_SECONDARY,
         )
@@ -579,25 +579,25 @@ class MetricasScreen(ctk.CTkFrame):
         escolha = self.seg_tamanho.get()
         qtd = mapa_qtd.get(escolha, 5000)
 
-        self.lbl_conclusao_bench.configure(text=f"Executando microbenchmark com {qtd:,} nós... Aguarde alguns instantes.")
+        self.lbl_conclusao_bench.configure(text=f"Executando teste comparativo com {qtd:,} cadastros... Aguarde alguns instantes.")
         self.update_idletasks()
 
         res = self.app.servico.executar_benchmark(qtd_elementos=qtd)
 
         # Atualiza Card AVL
-        self.lbl_avl_comp.configure(text=f"Comparações Médias: {res['comparacoes_media_avl']} comp. [O(log n)]")
+        self.lbl_avl_comp.configure(text=f"Verificações Médias: {res['comparacoes_media_avl']} etapas")
         self.lbl_avl_tempo.configure(text=f"Tempo Médio por Busca: {res['tempo_medio_avl_us']:.3f} µs")
-        self.lbl_avl_altura.configure(text=f"Altura Efetiva: {res['altura_avl']} níveis  |  Máximo Teórico AVL: {res['altura_max_teorica']} níveis")
+        self.lbl_avl_altura.configure(text=f"Camadas Percorridas: {res['altura_avl']} níveis  |  Níveis Previstos: {res['altura_max_teorica']} níveis")
 
         # Atualiza Card Linear
-        self.lbl_linear_comp.configure(text=f"Comparações Médias: {res['comparacoes_media_linear']} comp. [O(n)]")
+        self.lbl_linear_comp.configure(text=f"Verificações Médias: {res['comparacoes_media_linear']} etapas")
         self.lbl_linear_tempo.configure(text=f"Tempo Médio por Busca: {res['tempo_medio_linear_us']:.3f} µs")
-        self.lbl_speedup.configure(text=f"Fator de Aceleração: A AVL é {res['speedup_comparacoes']}x mais eficiente!")
+        self.lbl_speedup.configure(text=f"Eficiência: Nosso sistema é {res['speedup_comparacoes']}x mais rápido!")
 
         conclusao = (
-            f"🚀 RESULTADO COM {qtd:,} NÓS: Enquanto a busca linear exigiu em média {res['comparacoes_media_linear']:.0f} comparações, "
-            f"a Árvore AVL localizou o cliente em apenas {res['comparacoes_media_avl']:.0f} comparações! "
-            f"Pico de Memória RAM: {res['memoria_pico_kb']} KB."
+            f"[RESULTADO COM {qtd:,} CADASTROS] Enquanto o método convencional precisou examinar em média {res['comparacoes_media_linear']:.0f} registros, "
+            f"o nosso sistema encontrou o cliente em apenas {res['comparacoes_media_avl']:.0f} etapas diretas! "
+            f"Consumo de memória RAM: {res['memoria_pico_kb']} KB."
         )
         self.lbl_conclusao_bench.configure(text=conclusao)
 
@@ -614,18 +614,18 @@ class MetricasScreen(ctk.CTkFrame):
 
         if total_nos > 0:
             h_max_teorica = math.ceil(1.4404 * math.log2(total_nos + 2))
-            sub_altura = f"Máximo Teórico AVL: {h_max_teorica}"
+            sub_altura = f"Limite máximo previsto: {h_max_teorica} níveis"
         else:
-            sub_altura = "Árvore vazia"
+            sub_altura = "Base vazia"
 
         self.card_total.atualizar_valor(str(total_nos))
-        self.card_altura.atualizar_valor(str(altura), novo_subtitulo=sub_altura)
+        self.card_altura.atualizar_valor(f"Nível {altura}", novo_subtitulo=sub_altura)
         self.card_fb_raiz.atualizar_valor(f"{fb_raiz:+d}" if fb_raiz != 0 else "0")
 
         if invariante_valida:
-            self.card_invariante.atualizar_valor("VÁLIDA ✓", novo_subtitulo="|FB| <= 1 em todos os nós")
+            self.card_invariante.atualizar_valor("EXCELENTE", novo_subtitulo="Estrutura 100% calibrada")
         else:
-            self.card_invariante.atualizar_valor("VIOLADA ✗", novo_subtitulo="Atenção: Invariante violada!")
+            self.card_invariante.atualizar_valor("ATENÇÃO", novo_subtitulo="Necessita calibragem")
 
         self._todos_clientes = self.app.servico.listar_ordenado()
         self._renderizar_linhas(self._todos_clientes)
