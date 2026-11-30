@@ -172,3 +172,33 @@ class UserDictionaryService:
     def diagnostico_arvore(self) -> Dict[str, Any]:
         """Retorna métricas completas de diagnóstico da estrutura AVL."""
         return self._core.diagnostico_arvore()
+
+    # =========================================================================
+    # Algoritmos Avançados & Telemetria
+    # =========================================================================
+
+    def buscar_por_intervalo(
+        self, cpf_inicio: str, cpf_fim: str
+    ) -> List[Dict[str, Any]]:
+        """Busca por faixa (Range Query) em tempo O(log n + k)."""
+        return self._core.buscar_por_intervalo(cpf_inicio=cpf_inicio, cpf_fim=cpf_fim)
+
+    def obter_k_esimo_cliente(self, k: int) -> Optional[Dict[str, Any]]:
+        """Order-Statistic Select: Retorna o k-ésimo cliente em O(log n)."""
+        return self._core.obter_k_esimo_cliente(k=k)
+
+    def obter_rank_cliente(self, cpf: str) -> Optional[int]:
+        """Order-Statistic Rank: Retorna a posição (1 a N) do cliente em O(log n)."""
+        return self._core.obter_rank_cliente(cpf=cpf)
+
+    def obter_sucessor(self, cpf: str) -> Optional[Dict[str, Any]]:
+        """Retorna o próximo cliente (Sucessor In-Order) em O(log n)."""
+        return self._core.obter_sucessor_cliente(cpf=cpf)
+
+    def obter_antecessor(self, cpf: str) -> Optional[Dict[str, Any]]:
+        """Retorna o cliente anterior (Antecessor In-Order) em O(log n)."""
+        return self._core.obter_antecessor_cliente(cpf=cpf)
+
+    def executar_benchmark(self, qtd_elementos: int = 5000) -> Dict[str, Any]:
+        """Executa telemetria e microbenchmark comparativo AVL vs Linear."""
+        return self._core.executar_benchmark(qtd_elementos=qtd_elementos)

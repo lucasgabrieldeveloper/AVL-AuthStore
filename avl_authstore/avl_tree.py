@@ -38,7 +38,7 @@ class AVLTree:
         self.raiz: Optional[AVLNode] = None
         self.total_nodes: int = 0
 
-    # Métodos Auxiliares de Altura e Fator de Balanceamento (FB)
+    # Métodos Auxiliares de Altura, Tamanho e Fator de Balanceamento (FB)
 
     def _altura(self, no: Optional[AVLNode]) -> int:
         """
@@ -51,15 +51,29 @@ class AVLTree:
             return 0
         return no.altura
 
+    def _tamanho(self, no: Optional[AVLNode]) -> int:
+        """
+        Retorna o tamanho da subárvore do nó (Order-Statistic Tree).
+        - Se o nó for nulo, o tamanho é 0.
+        - Se o nó existir, retorna no.tamanho.
+        Complexidade: O(1).
+        """
+        if no is None:
+            return 0
+        return no.tamanho
+
     def _atualizar_altura(self, no: AVLNode) -> None:
         """
-        Etapa: Recalcula a altura de um nó não-nulo a partir de seus filhos diretos.
-        Fórmula: altura(nó) = 1 + max(altura(esquerda), altura(direita)).
+        Etapa: Recalcula a altura e o tamanho de subárvore de um nó não-nulo a partir de seus filhos diretos.
+        Fórmulas:
+            altura(nó) = 1 + max(altura(esquerda), altura(direita))
+            tamanho(nó) = 1 + tamanho(esquerda) + tamanho(direita)
         Complexidade: O(1).
         """
         altura_esq = self._altura(no.esquerda)
         altura_dir = self._altura(no.direita)
         no.altura = 1 + max(altura_esq, altura_dir)
+        no.tamanho = 1 + self._tamanho(no.esquerda) + self._tamanho(no.direita)
 
     def obter_fb(self, no: Optional[AVLNode]) -> int:
         """
@@ -428,12 +442,19 @@ class AVLTree:
         if limite_superior is not None and no.cpf >= limite_superior:
             return False, f"Violação de BST: nó {no.cpf} maior ou igual ao limite {limite_superior}"
 
-        # 2. Validação da altura
+        # 2. Validação da altura e tamanho (Order-Statistic)
         altura_calculada = 1 + max(self._altura(no.esquerda), self._altura(no.direita))
         if no.altura != altura_calculada:
             return (
                 False,
                 f"Violação de Altura no nó {no.cpf}: armazenada={no.altura}, calculada={altura_calculada}",
+            )
+
+        tamanho_calculado = 1 + self._tamanho(no.esquerda) + self._tamanho(no.direita)
+        if no.tamanho != tamanho_calculado:
+            return (
+                False,
+                f"Violação de Tamanho no nó {no.cpf}: armazenado={no.tamanho}, calculado={tamanho_calculado}",
             )
 
         # 3. Validação do Fator de Balanceamento (|FB| <= 1)
@@ -452,6 +473,157 @@ class AVLTree:
             return False, msg_dir
 
         return True, "OK"
+
+    # =========================================================================
+    # 6. Algoritmos Avançados: Range Query, Order-Statistics e Navegação O(log n)
+    # =========================================================================
+
+    def buscar_intervalo(
+        self, cpf_inicio: str, cpf_fim: str
+    ) -> List[Tuple[str, ClientePayload]]:
+        """
+        Realiza Busca por Intervalo (Range Query) em tempo O(log n + k),
+        onde k é o número de chaves presentes no intervalo [cpf_inicio, cpf_fim].
+        Aproveita a propriedade de ordenação da BST para podar ramos irrelevantes.
+        """
+        if cpf_inicio > cpf_fim:
+            cpf_inicio, cpf_fim = cpf_fim, cpf_inicio
+
+        resultado: List[Tuple[str, ClientePayload]] = []
+        self._buscar_intervalo_recursivo(self.raiz, cpf_inicio, cpf_fim, resultado)
+        return resultado
+
+    def _buscar_intervalo_recursivo(
+        self,
+        no: Optional[AVLNode],
+        inicio: str,
+        fim: str,
+        acumulador: List[Tuple[str, ClientePayload]],
+    ) -> None:
+        """Poda da subárvore esquerda ou direita com base nos limites."""
+        if no is None:
+            return
+
+        # Se no.cpf > inicio, podem haver elementos válidos na subárvore esquerda
+        if no.cpf > inicio:
+            self._buscar_intervalo_recursivo(no.esquerda, inicio, fim, acumulador)
+
+        # Se o nó corrente estiver no intervalo [inicio, fim], inclui
+        if inicio <= no.cpf <= fim:
+            acumulador.append((no.cpf, no.payload))
+
+        # Se no.cpf < fim, podem haver elementos válidos na subárvore direita
+        if no.cpf < fim:
+            self._buscar_intervalo_recursivo(no.direita, inicio, fim, acumulador)
+
+    def obter_k_esimo(self, k: int) -> Optional[Tuple[str, ClientePayload]]:
+        """
+        Order-Statistic Select: Retorna o k-ésimo menor elemento (1-based index) em tempo O(log n).
+        Por exemplo, k=1 retorna o cliente com menor CPF; k=total_nodes retorna o maior.
+        """
+        if k < 1 or k > self.total_nodes or self.raiz is None:
+            return None
+        return self._obter_k_esimo_recursivo(self.raiz, k)
+
+    def _obter_k_esimo_recursivo(
+        self, no: Optional[AVLNode], k: int
+    ) -> Optional[Tuple[str, ClientePayload]]:
+        if no is None:
+            return None
+
+        tamanho_esq = self._tamanho(no.esquerda)
+        rank_no = tamanho_esq + 1
+
+        if k == rank_no:
+            return (no.cpf, no.payload)
+        elif k < rank_no:
+            return self._obter_k_esimo_recursivo(no.esquerda, k)
+        else:
+            return self._obter_k_esimo_recursivo(no.direita, k - rank_no)
+
+    def obter_rank(self, cpf: str) -> Optional[int]:
+        """
+        Order-Statistic Rank: Retorna a posição ordinal (1 a N) do cliente na árvore em tempo O(log n).
+        Retorna None se o CPF não existir na árvore.
+        """
+        rank_acumulado = 0
+        atual = self.raiz
+
+        while atual is not None:
+            if cpf == atual.cpf:
+                return rank_acumulado + self._tamanho(atual.esquerda) + 1
+            elif cpf < atual.cpf:
+                atual = atual.esquerda
+            else:
+                rank_acumulado += self._tamanho(atual.esquerda) + 1
+                atual = atual.direita
+
+        return None
+
+    def obter_sucessor(self, cpf: str) -> Optional[Tuple[str, ClientePayload]]:
+        """
+        Localiza o Sucessor In-Order (o menor CPF estritamente maior que o CPF informado)
+        em tempo estrito O(log n).
+        """
+        sucessor: Optional[AVLNode] = None
+        atual = self.raiz
+
+        while atual is not None:
+            if cpf < atual.cpf:
+                sucessor = atual
+                atual = atual.esquerda
+            else:
+                atual = atual.direita
+
+        if sucessor is not None:
+            return (sucessor.cpf, sucessor.payload)
+        return None
+
+    def obter_antecessor(self, cpf: str) -> Optional[Tuple[str, ClientePayload]]:
+        """
+        Localiza o Antecessor In-Order (o maior CPF estritamente menor que o CPF informado)
+        em tempo estrito O(log n).
+        """
+        antecessor: Optional[AVLNode] = None
+        atual = self.raiz
+
+        while atual is not None:
+            if cpf > atual.cpf:
+                antecessor = atual
+                atual = atual.direita
+            else:
+                atual = atual.esquerda
+
+        if antecessor is not None:
+            return (antecessor.cpf, antecessor.payload)
+        return None
+
+    def buscar_com_telemetria(
+        self, cpf: str
+    ) -> Tuple[Optional[ClientePayload], int, float]:
+        """
+        Busca O(log n) instrumentada com telemetria para benchmark em tempo real.
+        Retorna:
+            (payload, comparacoes_de_chave, tempo_em_nanosegundos)
+        """
+        import time
+        inicio_t = time.perf_counter_ns()
+        comparacoes = 0
+        atual = self.raiz
+        encontrado: Optional[ClientePayload] = None
+
+        while atual is not None:
+            comparacoes += 1
+            if cpf == atual.cpf:
+                encontrado = atual.payload
+                break
+            elif cpf < atual.cpf:
+                atual = atual.esquerda
+            else:
+                atual = atual.direita
+
+        tempo_ns = time.perf_counter_ns() - inicio_t
+        return encontrado, comparacoes, float(tempo_ns)
 
 
 # Alias para conformidade com a nomenclatura especificada no documento

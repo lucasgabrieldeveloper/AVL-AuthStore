@@ -13,6 +13,7 @@ Garante concorrência segura com travas reentrantes (threading.RLock)
 e hashing criptográfico das credenciais de acesso.
 """
 
+import math
 import threading
 from typing import Optional, List, Tuple, Dict, Any
 from .models import ClientePayload
@@ -323,3 +324,163 @@ class UserDictionaryService:
                 "invariante_valida": valida,
                 "mensagem_diagnostico": msg,
             }
+
+    # =========================================================================
+    # Algoritmos Avançados & Telemetria
+    # =========================================================================
+
+    def buscar_por_intervalo(
+        self, cpf_inicio: str, cpf_fim: str
+    ) -> List[Dict[str, Any]]:
+        """
+        Busca em tempo O(log n + k) todos os clientes com CPF entre cpf_inicio e cpf_fim.
+        """
+        inicio_limpo = sanitizar_cpf(cpf_inicio)
+        fim_limpo = sanitizar_cpf(cpf_fim)
+
+        with self._lock:
+            registros = self._tree.buscar_intervalo(inicio_limpo, fim_limpo)
+            return [
+                {
+                    "cpf": cpf,
+                    "cpf_formatado": formatar_cpf(cpf),
+                    "nome": payload.nome,
+                    "email": payload.email,
+                    "data_cadastro": payload.data_cadastro,
+                }
+                for cpf, payload in registros
+            ]
+
+    def obter_k_esimo_cliente(self, k: int) -> Optional[Dict[str, Any]]:
+        """
+        Retorna o k-ésimo cliente (1-based index) na ordem de CPF em tempo O(log n).
+        """
+        with self._lock:
+            par = self._tree.obter_k_esimo(k)
+            if par is None:
+                return None
+            cpf, payload = par
+            return {
+                "cpf": cpf,
+                "cpf_formatado": formatar_cpf(cpf),
+                "nome": payload.nome,
+                "email": payload.email,
+                "data_cadastro": payload.data_cadastro,
+                "rank": k,
+            }
+
+    def obter_rank_cliente(self, cpf: str) -> Optional[int]:
+        """
+        Retorna a posição ordinal (1 a N) de um cliente na árvore AVL em tempo O(log n).
+        """
+        cpf_limpo = sanitizar_cpf(cpf)
+        with self._lock:
+            return self._tree.obter_rank(cpf_limpo)
+
+    def obter_sucessor_cliente(self, cpf: str) -> Optional[Dict[str, Any]]:
+        """
+        Localiza o próximo cliente na ordem de CPF em tempo O(log n).
+        """
+        cpf_limpo = sanitizar_cpf(cpf)
+        with self._lock:
+            par = self._tree.obter_sucessor(cpf_limpo)
+            if par is None:
+                return None
+            c, p = par
+            return {
+                "cpf": c,
+                "cpf_formatado": formatar_cpf(c),
+                "nome": p.nome,
+                "email": p.email,
+                "data_cadastro": p.data_cadastro,
+            }
+
+    def obter_antecessor_cliente(self, cpf: str) -> Optional[Dict[str, Any]]:
+        """
+        Localiza o cliente anterior na ordem de CPF em tempo O(log n).
+        """
+        cpf_limpo = sanitizar_cpf(cpf)
+        with self._lock:
+            par = self._tree.obter_antecessor(cpf_limpo)
+            if par is None:
+                return None
+            c, p = par
+            return {
+                "cpf": c,
+                "cpf_formatado": formatar_cpf(c),
+                "nome": p.nome,
+                "email": p.email,
+                "data_cadastro": p.data_cadastro,
+            }
+
+    def executar_benchmark(self, qtd_elementos: int = 5000) -> Dict[str, Any]:
+        """
+        Executa microbenchmark em tempo real comparando busca em Árvore AVL O(log n)
+        versus Busca Linear em Lista O(n), medindo tempo, comparações de chaves e memória.
+        """
+        import time
+        import random
+        import tracemalloc
+
+        # 1. População de base de teste sintética
+        chaves = [f"{i:011d}" for i in range(1, qtd_elementos + 1)]
+        random.seed(42)
+        random.shuffle(chaves)
+
+        arvore_bench = AVLTree()
+        lista_bench = []
+
+        tracemalloc.start()
+        # Inserção na AVL
+        for chave in chaves:
+            p = ClientePayload(nome=f"Bench {chave}", email=f"bench{chave}@teste.com", senha_hash="hash")
+            arvore_bench.inserir(chave, p)
+            lista_bench.append((chave, p))
+        mem_atual, mem_pico = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
+
+        # Seleciona 200 chaves aleatórias para consulta
+        chaves_busca = random.sample(chaves, min(200, len(chaves)))
+
+        # 2. Benchmark de Busca na Árvore AVL (O(log n))
+        total_comp_avl = 0
+        t0_avl = time.perf_counter_ns()
+        for chave in chaves_busca:
+            _, comp, _ = arvore_bench.buscar_com_telemetria(chave)
+            total_comp_avl += comp
+        tempo_total_avl_ns = time.perf_counter_ns() - t0_avl
+
+        # 3. Benchmark de Busca Linear em Lista (O(n))
+        total_comp_linear = 0
+        t0_linear = time.perf_counter_ns()
+        for chave in chaves_busca:
+            for item_chave, _ in lista_bench:
+                total_comp_linear += 1
+                if item_chave == chave:
+                    break
+        tempo_total_linear_ns = time.perf_counter_ns() - t0_linear
+
+        # 4. Cálculo de Médias e Fatores de Speedup
+        qtd_buscas = len(chaves_busca)
+        comp_media_avl = round(total_comp_avl / qtd_buscas, 1)
+        comp_media_linear = round(total_comp_linear / qtd_buscas, 1)
+
+        tempo_medio_avl_us = round((tempo_total_avl_ns / qtd_buscas) / 1000.0, 3)
+        tempo_medio_linear_us = round((tempo_total_linear_ns / qtd_buscas) / 1000.0, 3)
+
+        speedup_tempo = round(tempo_medio_linear_us / max(0.001, tempo_medio_avl_us), 1)
+        speedup_comp = round(comp_media_linear / max(1.0, comp_media_avl), 1)
+
+        return {
+            "total_elementos": qtd_elementos,
+            "qtd_buscas_amostra": qtd_buscas,
+            "altura_avl": arvore_bench.altura_total(),
+            "altura_max_teorica": math.ceil(1.4404 * math.log2(qtd_elementos + 2)),
+            "comparacoes_media_avl": comp_media_avl,
+            "comparacoes_media_linear": comp_media_linear,
+            "tempo_medio_avl_us": tempo_medio_avl_us,
+            "tempo_medio_linear_us": tempo_medio_linear_us,
+            "speedup_tempo": speedup_tempo,
+            "speedup_comparacoes": speedup_comp,
+            "memoria_pico_kb": round(mem_pico / 1024.0, 2),
+        }
